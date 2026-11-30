@@ -4,12 +4,17 @@ A cloud‐native, microservices‐based food ordering & delivery platform.
 Supports four roles: Customer, Restaurant Admin, Delivery Personnel, Super Admin.
 
 
-## DevOps Documentation
+> **About this repository.** The application code (frontend and the auth, order, restaurant, delivery and payment services) was built by the SkyDish team — see [Credits](#credits). I imported it to practise DevOps on a real multi-service app. **My contribution is the DevOps layer described below.**
 
-For the complete DevOps implementation, architecture, CI/CD,
-Kubernetes, monitoring, and logging documentation, see:
+## My contribution: DevOps layer
 
-[DevOps Documentation](./DEVOPS.md)
+| Area | What I added | Files |
+|---|---|---|
+| CI/CD | One GitHub Actions pipeline that detects which services changed (`dorny/paths-filter`), builds and pushes only those Docker images tagged with the commit SHA, then deploys with Helm from a self-hosted runner to Minikube | `.github/workflows/cicd.yml` |
+| Kubernetes packaging | Helm chart for all services: Deployments, Services, Ingress, HorizontalPodAutoscalers, ConfigMaps, Secrets | `helm/skydash/` |
+| Monitoring | Prometheus ServiceMonitors for the services and a Grafana deployment | `helm/skydash/templates/servicemonitors.yaml`, `grafana-deployment.yaml` |
+| Logging | Loki with Grafana Alloy as the log collector | `helm/loki/alloy-values.yaml` |
+| Local run | Docker Compose for the whole stack and plain Kubernetes manifests | `Docker-Compose.yaml`, `k8s/` |
 
 ---
 
@@ -26,7 +31,7 @@ Kubernetes, monitoring, and logging documentation, see:
 9. [Frontend Setup](#frontend-setup)  
 10. [Testing & Linting](#testing--linting)  
 11. [Troubleshooting Tips](#troubleshooting-tips)  
-12. [Demo & Submission](#demo--submission)  
+12. [Credits](#credits)  
 
 ---
 
@@ -266,5 +271,12 @@ stripe listen --forward-to localhost:5004/api/payment/webhook
 
 ---
 
+## Credits
 
+The application was designed and built by the SkyDish team:
 
+- Original repository: [R-Tharanka/Food-Delivery-Microservices](https://github.com/R-Tharanka/Food-Delivery-Microservices)
+- Demo video: [youtu.be/0Y53-xwQHyc](https://youtu.be/0Y53-xwQHyc)
+- Team members: see [members.md](./members.md)
+
+The DevOps layer above (CI/CD, Helm chart, monitoring and logging) was added by [Chiranjeevi Pasupuleti](https://github.com/221FA04030).
