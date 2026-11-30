@@ -26,6 +26,8 @@ Thumbs.db
 *secrets*
 *credential*
 *credentials*
+# ...but keep templates with placeholder values
+!**/secrets.example.yaml
 
 # Generated files that may contain secrets
 **/test.yaml
