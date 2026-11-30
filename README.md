@@ -4,12 +4,17 @@ A cloud‐native, microservices‐based food ordering & delivery platform.
 Supports four roles: Customer, Restaurant Admin, Delivery Personnel, Super Admin.
 
 
-## DevOps Documentation
+## About this repository
 
-For the complete DevOps implementation, architecture, CI/CD,
-Kubernetes, monitoring, and logging documentation, see:
+**This is a team project.** The application was built by the SkyDish team listed in [members.md](members.md), in the original repository [R-Tharanka/Food-Delivery-Microservices](https://github.com/R-Tharanka/Food-Delivery-Microservices).
 
-[DevOps Documentation](./DEVOPS.md)
+**My contribution ([Chiranjeevi Pasupuleti](https://github.com/221FA04030)) is the DevOps layer:**
+- Dockerfiles for each service and a Docker Compose setup
+- Kubernetes manifests and a Helm chart (`helm/skydash`) with ingress, autoscaling and Prometheus ServiceMonitors
+- A GitHub Actions pipeline that builds only changed services, tags images with the commit SHA, pushes to Docker Hub and deploys with Helm
+- Logging with Grafana Alloy and Loki, and metrics with Prometheus and Grafana
+
+Details: **[DEVOPS.md](DEVOPS.md)**. The sections below are the team's original application documentation.
 
 ---
 
@@ -26,7 +31,6 @@ Kubernetes, monitoring, and logging documentation, see:
 9. [Frontend Setup](#frontend-setup)  
 10. [Testing & Linting](#testing--linting)  
 11. [Troubleshooting Tips](#troubleshooting-tips)  
-12. [Demo & Submission](#demo--submission)  
 
 ---
 
@@ -154,14 +158,13 @@ docker-compose up --build
 
 ## 7. Running on Kubernetes
 
-Ensure your local cluster is running (e.g., Docker Desktop).
+The recommended path is the Helm chart; see [DEVOPS.md](DEVOPS.md#deploying-it-yourself).
 
-Apply secrets & manifests:
+For the payment service's standalone manifests, create its Secret first. See [`backend/payment-service/k8s/secrets.example.yaml`](backend/payment-service/k8s/secrets.example.yaml); never commit real values.
 
 ```bash
-kubectl apply -f k8s/secrets.yaml
-kubectl apply -f k8s/deployment.yaml
-kubectl apply -f k8s/service.yaml
+kubectl apply -f backend/payment-service/k8s/deployment.yaml
+kubectl apply -f backend/payment-service/k8s/service.yaml
 ```
 
 Verify pods/services:

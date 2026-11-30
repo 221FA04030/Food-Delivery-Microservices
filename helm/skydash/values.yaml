@@ -80,3 +80,11 @@ hpa:
     minReplicas: 2
     maxReplicas: 5
     cpuUtilization: 70
+
+# Secret values are never stored here. CI passes them with -f from GitHub
+# Actions secrets; locally, use a git-ignored file (see DEVOPS.md).
+# These empty defaults only let `helm lint` / `helm template` run.
+secrets:
+  mongoUri: ""
+  jwtSecret: ""
+  stripeSecretKey: ""
